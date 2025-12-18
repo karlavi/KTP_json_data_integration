@@ -1,0 +1,153 @@
+{
+  "residentId": "R003",
+  "versionDate": "2025-06-10",
+  "demographics": {
+    "firstName": "Caroline",
+    "lastName": "Owen",
+    "dateOfBirth": "1935-11-22",
+    "sex": "female"
+  },
+  "diagnoses": [
+    "frailty",
+    "chronic-kidney-disease",
+    "anemia"
+  ],
+  "allergies": [
+    {
+      "substance": "strawberries",
+      "reaction": "swelling"
+    }
+  ],
+  "riskAssessment": {
+    "nutritionRiskBand": "high",
+    "weightKg": 49.5,
+    "weightTrend": "declining"
+  },
+  "nutritionPlan": {
+    "dietType": "soft",
+    "mealsPerDay": 3,
+    "snacksPerDay": 2,
+    "supplements": [
+      {
+        "id": "sup2",
+        "name": "High-calorie dessert",
+        "timesPerDay": 1
+      },
+      {
+        "id": "sup1",
+        "name": "Milkshake",
+        "timesPerDay": 2
+      }
+    ]
+  },
+  "medicationPlan": {
+    "medications": [
+      {
+        "id": "m3",
+        "name": "Iron tablets",
+        "indication": "anemia",
+        "doseMg": 200,
+        "frequency": "twice-daily"
+      },
+      {
+        "id": "m2",
+        "name": "Vitamin D",
+        "indication": "supplement",
+        "doseUnits": "800 IU",
+        "frequency": "daily"
+      }
+    ]
+  },
+  "contacts": {
+    "primaryContact": {
+      "name": "Laura Green",
+      "relation": "niece",
+      "phone": "07555 555555",
+      "email": "laura.green@example.com"
+    },
+    "secondaryContacts": [
+      {
+        "name": "Mark Green",
+        "relation": "nephew",
+        "phone": "07666 666666"
+      },
+      {
+        "name": "Community Nurse Team",
+        "relation": "community-nurse",
+        "phone": "07777 777777"
+      }
+    ]
+  }
+}
+{
+  "residentId": "R003",
+  "fullName": "Clara Ng",
+  "demographics": {
+    "dateOfBirth": "1945-12-01",
+    "sex": "female",
+    "ethnicity": "Chinese"
+  },
+  "diagnoses": [
+    "vascular_dementia",
+    "type2_diabetes"
+  ],
+  "contacts": {
+    "nextOfKin": {
+      "name": "Michael Ng",
+      "relationship": "husband",
+      "telephone": "07333 333333",
+      "preferredContactMethod": "phone"
+    },
+    "other": [
+      {
+        "name": "Karen Smith",
+        "relationship": "community nurse",
+        "telephone": "07444 444444"
+      }
+    ]
+  },
+  "skinIntegrity": {
+    "riskBand": "L",
+    "risk_score": 0.38,
+    "repositioning": {
+      "frequencyHours": 3,
+      "nightOnly": false
+    },
+    "pressureAreas": [
+      "heels",
+      "sacrum",
+      "elbows"
+    ],
+    "interventions": [
+      {
+        "kind": "heel_protectors",
+        "state": "in_place"
+      },
+      {
+        "kind": "pressure_relief_mattress",
+        "state": "in_place"
+      },
+      {
+        "kind": "barrier_cream",
+        "state": "started"
+      }
+    ]
+  },
+  "reviewSchedule": [
+    {
+      "area": "cognition",
+      "frequency": "monthly",
+      "responsible": "GP"
+    },
+    {
+      "area": "skin",
+      "frequency": "twice-weekly",
+      "responsible": "tissue_viability_nurse"
+    },
+    {
+      "area": "diabetes",
+      "frequency": "three-monthly",
+      "responsible": "diabetes_nurse"
+    }
+  ]
+}

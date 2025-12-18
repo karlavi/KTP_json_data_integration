@@ -1,0 +1,64 @@
+{
+  "residentId": "R002",
+  "versionDate": "2025-04-10",
+  "demographics": {
+    "firstName": "Brian",
+    "lastName": "Singh",
+    "dateOfBirth": "1942-02-03",
+    "sex": "male"
+  },
+  "diagnoses": [
+    "parkinsonism"
+  ],
+  "riskAssessment": {
+    "locomotionRiskLevel": "low",
+    "fallsLast12Months": 1
+  },
+  "mobilityPlan": {
+    "walkingAid": "stick",
+    "transferSupport": "one-carer-assist",
+    "assistiveDevices": [
+      {
+        "id": "ad1",
+        "type": "stick",
+        "usedIndoors": true,
+        "usedOutdoors": true
+      },
+      {
+        "id": "ad2",
+        "type": "frame",
+        "usedIndoors": false,
+        "usedOutdoors": true
+      }
+    ]
+  },
+  "skinIntegrityPlan": {
+    "pressureReliefDevices": [
+      "cushion",
+      "mattress"
+    ],
+    "repositioningFrequencyHours": 4
+  },
+  "nutritionPlan": {
+    "dietType": "normal",
+    "supplements": [],
+    "fluidTargetMlPerDay": 1500
+  },
+  "contacts": {
+    "primaryContact": {
+      "name": "Kiran Singh",
+      "relation": "spouse",
+      "phone": "07444 444444"
+    },
+    "careTeam": [
+      {
+        "role": "GP",
+        "name": "Dr Harris"
+      },
+      {
+        "role": "physiotherapist",
+        "name": "Sam Lee"
+      }
+    ]
+  }
+}

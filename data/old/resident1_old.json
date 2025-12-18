@@ -1,0 +1,93 @@
+{
+  "residentId": "R001",
+  "versionDate": "2025-05-01",
+  "demographics": {
+    "firstName": "Alice",
+    "lastName": "Taylor",
+    "dateOfBirth": "1939-08-15",
+    "sex": "female"
+  },
+  "diagnoses": [
+    "hypertension",
+    "osteoarthritis"
+  ],
+  "allergies": [
+    {
+      "substance": "penicillin",
+      "reaction": "rash"
+    }
+  ],
+  "riskAssessment": {
+    "fallsRiskLevel": "medium",
+    "pressureUlcerRiskScore": 0.4
+  },
+  "vitalSignsPlan": {
+    "bloodPressure": {
+      "monitoringFrequency": "daily",
+      "thresholdSystolicHigh": 160,
+      "thresholdDiastolicHigh": 100
+    },
+    "pulse": {
+      "monitoringFrequency": "weekly"
+    }
+  },
+  "medicationPlan": {
+    "medications": [
+      {
+        "name": "Amlodipine",
+        "indication": "hypertension",
+        "doseMg": 5,
+        "frequency": "daily"
+      },
+      {
+        "name": "Paracetamol",
+        "indication": "pain",
+        "doseMg": 500,
+        "frequency": "up-to-4-times-daily"
+      }
+    ]
+  },
+  "mobilityPlan": {
+    "walkingAid": "frame",
+    "supervision": "with-standby-support",
+    "physioExercises": [
+      {
+        "id": "ex1",
+        "name": "Sit-to-stand",
+        "frequencyPerDay": 2
+      },
+      {
+        "id": "ex2",
+        "name": "Marching on spot",
+        "frequencyPerDay": 1
+      }
+    ]
+  },
+  "reviewHistory": [
+    {
+      "date": "2025-03-01",
+      "type": "falls-review",
+      "notes": "Two minor stumbles reported"
+    },
+    {
+      "date": "2025-04-15",
+      "type": "medication-review",
+      "notes": "BP slightly above target"
+    }
+  ],
+  "contacts": {
+    "primaryContact": {
+      "name": "Emma Taylor",
+      "relation": "daughter",
+      "phone": "07111 111111",
+      "email": "emma.taylor@example.com"
+    },
+    "secondaryContacts": [
+      {
+        "name": "George Taylor",
+        "relation": "son",
+        "phone": "07222 222222"
+      }
+    ]
+  }
+}

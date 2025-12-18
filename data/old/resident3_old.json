@@ -1,0 +1,63 @@
+{
+  "residentId": "R003",
+  "versionDate": "2025-02-01",
+  "demographics": {
+    "firstName": "Caroline",
+    "lastName": "Owen",
+    "dateOfBirth": "1935-11-22",
+    "sex": "female"
+  },
+  "diagnoses": [
+    "frailty",
+    "chronic-kidney-disease"
+  ],
+  "allergies": [],
+  "riskAssessment": {
+    "nutritionRiskScore": 3,
+    "weightKg": 52.0
+  },
+  "nutritionPlan": {
+    "dietType": "soft",
+    "mealsPerDay": 3,
+    "snacksPerDay": 1,
+    "supplements": [
+      {
+        "id": "sup1",
+        "name": "Milkshake",
+        "timesPerDay": 1
+      }
+    ]
+  },
+  "medicationPlan": {
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Furosemide",
+        "indication": "fluid overload",
+        "doseMg": 20,
+        "frequency": "morning"
+      },
+      {
+        "id": "m2",
+        "name": "Vitamin D",
+        "indication": "supplement",
+        "doseUnits": "800 IU",
+        "frequency": "daily"
+      }
+    ]
+  },
+  "contacts": {
+    "mainContact": {
+      "name": "Laura Green",
+      "relation": "niece",
+      "phone": "07555 555555"
+    },
+    "otherContacts": [
+      {
+        "name": "Mark Green",
+        "relation": "nephew",
+        "phone": "07666 666666"
+      }
+    ]
+  }
+}

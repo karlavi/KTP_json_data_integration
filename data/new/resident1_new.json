@@ -1,0 +1,114 @@
+{
+  "residentId": "R001",
+  "versionDate": "2025-08-01",
+  "demographics": {
+    "firstName": "Alice",
+    "lastName": "Taylor",
+    "dateOfBirth": "1939-08-15",
+    "sex": "female"
+  },
+  "diagnoses": [
+    "osteoarthritis",
+    "hypertension",
+    "type-2-diabetes"
+  ],
+  "allergies": [
+    {
+      "substance": "penicillin",
+      "reaction": "rash"
+    }
+  ],
+  "riskAssessment": {
+    "fallsRiskBand": "H",
+    "pressure_ulcer_risk": {
+      "score": 0.6,
+      "band": "medium"
+    }
+  },
+  "vitalSignsPlan": {
+    "bloodPressure": {
+      "monitoringFrequency": "twice-daily",
+      "thresholdSystolicHigh": 150,
+      "thresholdDiastolicHigh": 95
+    },
+    "pulse": {
+      "monitoringFrequency": "twice-weekly"
+    },
+    "bloodGlucose": {
+      "monitoringFrequency": "daily",
+      "targetRangeMmolL": [4.0, 9.0]
+    }
+  },
+  "medicationPlan": {
+    "medications": [
+      {
+        "name": "Metformin",
+        "indication": "type-2-diabetes",
+        "doseMg": 500,
+        "frequency": "twice-daily"
+      },
+      {
+        "name": "Amlodipine",
+        "indication": "hypertension",
+        "doseMg": 10,
+        "frequency": "daily"
+      }
+    ]
+  },
+  "mobilityPlan": {
+    "walkingAid": "frame",
+    "supervision": "with-close-supervision",
+    "physioExercises": [
+      {
+        "id": "ex2",
+        "name": "Marching on spot",
+        "frequencyPerDay": 2
+      },
+      {
+        "id": "ex3",
+        "name": "Step-ups",
+        "frequencyPerDay": 1
+      },
+      {
+        "id": "ex1",
+        "name": "Sit-to-stand",
+        "frequencyPerDay": 3
+      }
+    ]
+  },
+  "careReviews": {
+    "entries": [
+      {
+        "date": "2025-04-15",
+        "type": "medication-review",
+        "summary": "BP above target; Amlodipine increased"
+      },
+      {
+        "date": "2025-07-10",
+        "type": "diabetes-review",
+        "summary": "New diagnosis; glucose monitoring started"
+      }
+    ]
+  },
+  "contacts": {
+    "primaryContact": {
+      "name": "Emma Taylor",
+      "relation": "daughter",
+      "phone": "07111 111111",
+      "email": "emma.taylor@example.com",
+      "preferredContactMethod": "phone"
+    },
+    "secondaryContacts": [
+      {
+        "name": "Ruth Taylor",
+        "relation": "daughter-in-law",
+        "phone": "07333 333333"
+      },
+      {
+        "name": "George Taylor",
+        "relation": "son",
+        "phone": "07222 222222"
+      }
+    ]
+  }
+}
