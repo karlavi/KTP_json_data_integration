@@ -1,0 +1,177 @@
+{
+  "old_file": "resident1_old.json",
+  "new_file": "resident1_new.json",
+  "status": "OK",
+  "changes": [
+    {
+      "type": "removal",
+      "path": "$.reviewHistory",
+      "old": [
+        {
+          "date": "2025-03-01",
+          "type": "falls-review",
+          "notes": "Two minor stumbles reported"
+        },
+        {
+          "date": "2025-04-15",
+          "type": "medication-review",
+          "notes": "BP slightly above target"
+        }
+      ]
+    },
+    {
+      "type": "addition",
+      "path": "$.careReviews",
+      "value": {
+        "entries": [
+          {
+            "date": "2025-04-15",
+            "type": "medication-review",
+            "summary": "BP above target; Amlodipine increased"
+          },
+          {
+            "date": "2025-07-10",
+            "type": "diabetes-review",
+            "summary": "New diagnosis; glucose monitoring started"
+          }
+        ]
+      }
+    },
+    {
+      "type": "addition",
+      "path": "$.contacts.primaryContact.preferredContactMethod",
+      "value": "phone"
+    },
+    {
+      "type": "addition",
+      "path": "$.contacts.secondaryContacts[name=Ruth Taylor]",
+      "value": {
+        "name": "Ruth Taylor",
+        "relation": "daughter-in-law",
+        "phone": "07333 333333"
+      }
+    },
+    {
+      "type": "array_addition",
+      "path": "$.diagnoses",
+      "value": "type-2-diabetes"
+    },
+    {
+      "type": "removal",
+      "path": "$.medicationPlan.medications[name=Paracetamol]",
+      "old": {
+        "name": "Paracetamol",
+        "indication": "pain",
+        "doseMg": 500,
+        "frequency": "up-to-4-times-daily"
+      }
+    },
+    {
+      "type": "addition",
+      "path": "$.medicationPlan.medications[name=Metformin]",
+      "value": {
+        "name": "Metformin",
+        "indication": "type-2-diabetes",
+        "doseMg": 500,
+        "frequency": "twice-daily"
+      }
+    },
+    {
+      "type": "value_change",
+      "path": "$.medicationPlan.medications[name=Amlodipine].doseMg",
+      "old": 5,
+      "new": 10
+    },
+    {
+      "type": "addition",
+      "path": "$.mobilityPlan.physioExercises[id=ex3]",
+      "value": {
+        "id": "ex3",
+        "name": "Step-ups",
+        "frequencyPerDay": 1
+      }
+    },
+    {
+      "type": "value_change",
+      "path": "$.mobilityPlan.physioExercises[id=ex1].frequencyPerDay",
+      "old": 2,
+      "new": 3
+    },
+    {
+      "type": "value_change",
+      "path": "$.mobilityPlan.physioExercises[id=ex2].frequencyPerDay",
+      "old": 1,
+      "new": 2
+    },
+    {
+      "type": "value_change",
+      "path": "$.mobilityPlan.supervision",
+      "old": "with-standby-support",
+      "new": "with-close-supervision"
+    },
+    {
+      "type": "removal",
+      "path": "$.riskAssessment.fallsRiskLevel",
+      "old": "medium"
+    },
+    {
+      "type": "removal",
+      "path": "$.riskAssessment.pressureUlcerRiskScore",
+      "old": 0.4
+    },
+    {
+      "type": "addition",
+      "path": "$.riskAssessment.fallsRiskBand",
+      "value": "H"
+    },
+    {
+      "type": "addition",
+      "path": "$.riskAssessment.pressure_ulcer_risk",
+      "value": {
+        "score": 0.6,
+        "band": "medium"
+      }
+    },
+    {
+      "type": "value_change",
+      "path": "$.versionDate",
+      "old": "2025-05-01",
+      "new": "2025-08-01"
+    },
+    {
+      "type": "addition",
+      "path": "$.vitalSignsPlan.bloodGlucose",
+      "value": {
+        "monitoringFrequency": "daily",
+        "targetRangeMmolL": [
+          4.0,
+          9.0
+        ]
+      }
+    },
+    {
+      "type": "value_change",
+      "path": "$.vitalSignsPlan.bloodPressure.monitoringFrequency",
+      "old": "daily",
+      "new": "twice-daily"
+    },
+    {
+      "type": "value_change",
+      "path": "$.vitalSignsPlan.bloodPressure.thresholdDiastolicHigh",
+      "old": 100,
+      "new": 95
+    },
+    {
+      "type": "value_change",
+      "path": "$.vitalSignsPlan.bloodPressure.thresholdSystolicHigh",
+      "old": 160,
+      "new": 150
+    },
+    {
+      "type": "value_change",
+      "path": "$.vitalSignsPlan.pulse.monitoringFrequency",
+      "old": "weekly",
+      "new": "twice-weekly"
+    }
+  ]
+}

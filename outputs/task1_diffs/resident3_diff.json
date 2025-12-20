@@ -1,0 +1,6 @@
+{
+  "old_file": "resident3_old.json",
+  "new_file": "resident3_new.json",
+  "status": "FAILED_IDENTITY_CHECK",
+  "reason": "Multiple records with same residentId 'R003' found in file"
+}

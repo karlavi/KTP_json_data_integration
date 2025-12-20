@@ -1,0 +1,125 @@
+{
+  "old_file": "resident2_old.json",
+  "new_file": "resident2_new.json",
+  "status": "OK",
+  "changes": [
+    {
+      "type": "addition",
+      "path": "$.contacts.careTeam[name=Kate Brown]",
+      "value": {
+        "role": "falls-specialist-nurse",
+        "name": "Kate Brown"
+      }
+    },
+    {
+      "type": "array_addition",
+      "path": "$.diagnoses",
+      "value": "osteoporosis"
+    },
+    {
+      "type": "addition",
+      "path": "$.mobilityPlan.assistiveDevices[id=ad3]",
+      "value": {
+        "id": "ad3",
+        "type": "wheelchair",
+        "usedIndoors": false,
+        "usedOutdoors": true
+      }
+    },
+    {
+      "type": "value_change",
+      "path": "$.mobilityPlan.assistiveDevices[id=ad1].usedIndoors",
+      "old": true,
+      "new": false
+    },
+    {
+      "type": "value_change",
+      "path": "$.mobilityPlan.assistiveDevices[id=ad2].usedIndoors",
+      "old": false,
+      "new": true
+    },
+    {
+      "type": "value_change",
+      "path": "$.mobilityPlan.transferSupport",
+      "old": "one-carer-assist",
+      "new": "two-carer-assist"
+    },
+    {
+      "type": "value_change",
+      "path": "$.mobilityPlan.walkingAid",
+      "old": "stick",
+      "new": "frame"
+    },
+    {
+      "type": "addition",
+      "path": "$.nutritionPlan.hydrationSupport",
+      "value": {
+        "promptedDrinks": true,
+        "thickenerRequired": false
+      }
+    },
+    {
+      "type": "value_change",
+      "path": "$.nutritionPlan.dietType",
+      "old": "normal",
+      "new": "fortified"
+    },
+    {
+      "type": "value_change",
+      "path": "$.nutritionPlan.fluidTargetMlPerDay",
+      "old": 1500,
+      "new": 1800
+    },
+    {
+      "type": "array_addition",
+      "path": "$.nutritionPlan.supplements",
+      "value": "protein-drink"
+    },
+    {
+      "type": "removal",
+      "path": "$.riskAssessment.locomotionRiskLevel",
+      "old": "low"
+    },
+    {
+      "type": "addition",
+      "path": "$.riskAssessment.falls-high",
+      "value": true
+    },
+    {
+      "type": "addition",
+      "path": "$.riskAssessment.mobilityRiskBand",
+      "value": "M"
+    },
+    {
+      "type": "value_change",
+      "path": "$.riskAssessment.fallsLast12Months",
+      "old": 1,
+      "new": 3
+    },
+    {
+      "type": "addition",
+      "path": "$.skinIntegrityPlan.woundMonitoring",
+      "value": {
+        "hasOpenWound": true,
+        "site": "sacrum"
+      }
+    },
+    {
+      "type": "array_addition",
+      "path": "$.skinIntegrityPlan.pressureReliefDevices",
+      "value": "heel-protectors"
+    },
+    {
+      "type": "value_change",
+      "path": "$.skinIntegrityPlan.repositioningFrequencyHours",
+      "old": 4,
+      "new": 3
+    },
+    {
+      "type": "value_change",
+      "path": "$.versionDate",
+      "old": "2025-04-10",
+      "new": "2025-07-20"
+    }
+  ]
+}
