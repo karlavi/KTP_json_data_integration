@@ -78,7 +78,7 @@
     {
       "type": "removal",
       "path": "$.riskAssessment.locomotionRiskLevel",
-      "old": "low"
+      "value": "low"
     },
     {
       "type": "addition",

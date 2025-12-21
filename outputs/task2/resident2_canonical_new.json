@@ -1,0 +1,86 @@
+{
+  "residentId": "R002",
+  "versionDate": "2025-07-20",
+  "demographics": {
+    "firstName": "Brian",
+    "lastName": "Singh",
+    "dateOfBirth": "1942-02-03",
+    "sex": "male"
+  },
+  "diagnoses": [
+    "parkinsonism",
+    "osteoporosis"
+  ],
+  "riskAssessment": {
+    "fallsLast12Months": 3,
+    "mobilityFallsRisk": "high"
+  },
+  "mobilityPlan": {
+    "walkingAid": "frame",
+    "transferSupport": "two-carer-assist",
+    "assistiveDevices": [
+      {
+        "id": "ad3",
+        "type": "wheelchair",
+        "usedIndoors": false,
+        "usedOutdoors": true
+      },
+      {
+        "id": "ad2",
+        "type": "frame",
+        "usedIndoors": true,
+        "usedOutdoors": true
+      },
+      {
+        "id": "ad1",
+        "type": "stick",
+        "usedIndoors": false,
+        "usedOutdoors": true
+      }
+    ]
+  },
+  "skinIntegrityPlan": {
+    "pressureReliefDevices": [
+      "mattress",
+      "cushion",
+      "heel-protectors"
+    ],
+    "repositioningFrequencyHours": 3,
+    "woundMonitoring": {
+      "hasOpenWound": true,
+      "site": "sacrum"
+    }
+  },
+  "nutritionPlan": {
+    "dietType": "fortified",
+    "supplements": [
+      "protein-drink"
+    ],
+    "fluidTargetMlPerDay": 1800,
+    "hydrationSupport": {
+      "promptedDrinks": true,
+      "thickenerRequired": false
+    }
+  },
+  "contacts": {
+    "primaryContact": {
+      "name": "Kiran Singh",
+      "relation": "spouse",
+      "phone": "07444 444444"
+    },
+    "careTeam": [
+      {
+        "role": "physiotherapist",
+        "name": "Sam Lee"
+      },
+      {
+        "role": "GP",
+        "name": "Dr Harris"
+      },
+      {
+        "role": "falls-specialist-nurse",
+        "name": "Kate Brown"
+      }
+    ]
+  }
+}

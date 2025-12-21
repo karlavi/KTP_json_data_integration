@@ -1,0 +1,30 @@
+[
+  {
+    "concept": "careReviewHistory",
+    "canonicalPath": "$.careReviews.entries",
+    "equivalentPaths": [
+      "$.careReviews.entries",
+      "$.reviewHistory"
+    ],
+    "evidence": "diff_candidates + keyword_overlap + parent_context + light_validation"
+  },
+  {
+    "concept": "fallsRisk",
+    "canonicalPath": "$.riskAssessment.fallsRisk",
+    "equivalentPaths": [
+      "$.riskAssessment.fallsRiskBand",
+      "$.riskAssessment.fallsRiskLevel"
+    ],
+    "evidence": "diff_candidates + keyword_overlap + parent_context + light_validation"
+  },
+  {
+    "concept": "mobilityFallsRisk",
+    "canonicalPath": "$.riskAssessment.mobilityFallsRisk",
+    "equivalentPaths": [
+      "$.riskAssessment.falls-high",
+      "$.riskAssessment.locomotionRiskLevel",
+      "$.riskAssessment.mobilityRiskBand"
+    ],
+    "evidence": "diff_candidates + keyword_overlap + parent_context + light_validation"
+  }
+]

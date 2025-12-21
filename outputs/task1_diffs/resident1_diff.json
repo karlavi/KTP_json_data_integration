@@ -6,7 +6,7 @@
     {
       "type": "removal",
       "path": "$.reviewHistory",
-      "old": [
+      "value": [
         {
           "date": "2025-03-01",
           "type": "falls-review",
@@ -59,7 +59,7 @@
     {
       "type": "removal",
       "path": "$.medicationPlan.medications[name=Paracetamol]",
-      "old": {
+      "value": {
         "name": "Paracetamol",
         "indication": "pain",
         "doseMg": 500,
@@ -112,12 +112,12 @@
     {
       "type": "removal",
       "path": "$.riskAssessment.fallsRiskLevel",
-      "old": "medium"
+      "value": "medium"
     },
     {
       "type": "removal",
       "path": "$.riskAssessment.pressureUlcerRiskScore",
-      "old": 0.4
+      "value": 0.4
     },
     {
       "type": "addition",

@@ -1,0 +1,12 @@
+{
+  "status": "OK",
+  "changes": [
+    {
+      "type": "semantic_change",
+      "concept": "mobilityFallsRisk",
+      "path": "$.riskAssessment.mobilityFallsRisk",
+      "old": "low",
+      "new": "high"
+    }
+  ]
+}
