@@ -13,7 +13,8 @@
   ],
   "riskAssessment": {
     "fallsLast12Months": 3,
-    "mobilityFallsRisk": "high"
+    "fallsHigh": true,
+    "mobilityRisk": "medium"
   },
   "mobilityPlan": {
     "walkingAid": "frame",

@@ -9,6 +9,14 @@
     "evidence": "diff_candidates + keyword_overlap + parent_context + light_validation"
   },
   {
+    "concept": "fallsHighFlag",
+    "canonicalPath": "$.riskAssessment.fallsHigh",
+    "equivalentPaths": [
+      "$.riskAssessment.falls-high"
+    ],
+    "evidence": "diff_candidates + keyword_overlap + parent_context + light_validation"
+  },
+  {
     "concept": "fallsRisk",
     "canonicalPath": "$.riskAssessment.fallsRisk",
     "equivalentPaths": [
@@ -18,12 +26,20 @@
     "evidence": "diff_candidates + keyword_overlap + parent_context + light_validation"
   },
   {
-    "concept": "mobilityFallsRisk",
-    "canonicalPath": "$.riskAssessment.mobilityFallsRisk",
+    "concept": "mobilityRisk",
+    "canonicalPath": "$.riskAssessment.mobilityRisk",
     "equivalentPaths": [
-      "$.riskAssessment.falls-high",
       "$.riskAssessment.locomotionRiskLevel",
       "$.riskAssessment.mobilityRiskBand"
+    ],
+    "evidence": "diff_candidates + keyword_overlap + parent_context + light_validation"
+  },
+  {
+    "concept": "pressureUlcerRiskScore",
+    "canonicalPath": "$.riskAssessment.pressureUlcerRiskScore",
+    "equivalentPaths": [
+      "$.riskAssessment.pressureUlcerRiskScore",
+      "$.riskAssessment.pressure_ulcer_risk.score"
     ],
     "evidence": "diff_candidates + keyword_overlap + parent_context + light_validation"
   }

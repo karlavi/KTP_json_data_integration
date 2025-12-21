@@ -5,7 +5,7 @@ Task 2 (Stage 2): Canonicaliser
 Purpose:
 - Apply mapping_table.json to old.json and new.json
 - Rewrite both documents into the SAME canonical schema
-- Optionally normalise values (H/M/L → high/medium/low)
+- Normalise values where needed (H/M/L → high/medium/low)
 - Remove old variant fields to reduce diff noise
 """
 
@@ -37,7 +37,7 @@ def get_path(doc: Dict[str, Any], path: str) -> Any:
     """Get value for paths like $.a.b.c"""
     if not path.startswith("$."):
         return None
-    cur = doc
+    cur: Any = doc
     for key in path[2:].split("."):
         if not isinstance(cur, dict) or key not in cur:
             return None
@@ -47,7 +47,7 @@ def get_path(doc: Dict[str, Any], path: str) -> Any:
 
 def set_path(doc: Dict[str, Any], path: str, value: Any) -> None:
     """Set value for paths like $.a.b.c"""
-    cur = doc
+    cur: Any = doc
     keys = path[2:].split(".")
     for k in keys[:-1]:
         if k not in cur or not isinstance(cur[k], dict):
@@ -60,7 +60,7 @@ def delete_path(doc: Dict[str, Any], path: str) -> None:
     """Delete a simple path if it exists"""
     if not path.startswith("$."):
         return
-    cur = doc
+    cur: Any = doc
     keys = path[2:].split(".")
     for k in keys[:-1]:
         if k not in cur or not isinstance(cur[k], dict):
@@ -72,17 +72,23 @@ def delete_path(doc: Dict[str, Any], path: str) -> None:
 # -------------------------
 # Value normalisation
 # -------------------------
-BAND_TO_LEVEL = {
-    "H": "high",
-    "M": "medium",
-    "L": "low"
-}
+BAND_TO_LEVEL = {"H": "high", "M": "medium", "L": "low"}
 
 
 def normalise_value(value: Any) -> Any:
     """Normalise risk band codes if applicable"""
     if isinstance(value, str):
-        return BAND_TO_LEVEL.get(value.upper(), value)
+        return BAND_TO_LEVEL.get(value.strip().upper(), value)
+    return value
+
+
+def extract_score_if_object(value: Any) -> Any:
+    """
+    Safety: if a value is an object like {"score": 12}, extract the score.
+    (Helps if you ever accidentally capture the container instead of the scalar.)
+    """
+    if isinstance(value, dict) and "score" in value:
+        return value["score"]
     return value
 
 
@@ -112,14 +118,19 @@ def canonicalise_document(doc: Dict[str, Any],
         if value is None:
             continue
 
-        # 2) Special handling for mobilityFallsRisk
-        if canonical_path.endswith("mobilityFallsRisk"):
-            if get_path(canonical, "$.riskAssessment.falls-high") is True:
-                value = "high"
-            else:
-                value = normalise_value(value)
-        else:
-            value = normalise_value(value)
+        # 2) Concept-specific handling (minimal + safe)
+        concept = rule.get("concept", "")
+
+        if concept == "fallsHighFlag":
+            # ensure boolean
+            value = bool(value)
+
+        elif concept == "pressureUlcerRiskScore":
+            # ensure we keep the numeric score if value is wrapped
+            value = extract_score_if_object(value)
+
+        # normalise bands for ordinal risks (fallsRisk, mobilityRisk, etc.)
+        value = normalise_value(value)
 
         # 3) Write canonical value
         set_path(canonical, canonical_path, value)

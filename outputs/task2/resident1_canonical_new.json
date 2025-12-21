@@ -20,7 +20,6 @@
   ],
   "riskAssessment": {
     "pressure_ulcer_risk": {
-      "score": 0.6,
       "band": "medium"
     },
     "fallsRisk": "high"

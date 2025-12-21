@@ -1,14 +1,14 @@
 # src/semantic_mapper.py
 """
-Task 2 (Stage 1): Semantic mapping table generator (UPDATED)
+Task 2 (Stage 1): Semantic mapping table generator (UPDATED - safer)
 
-Fixes included (based on your output):
-1) Prevent false matches like $.diagnoses being mapped into careReviewHistory
-   - parent-context boost is applied ONLY if there is at least 1 keyword hit
-2) Normalise container paths to more precise semantic targets:
-   - $.careReviews            -> $.careReviews.entries
-   - $.riskAssessment.pressure_ulcer_risk -> $.riskAssessment.pressure_ulcer_risk.score
-3) Keep code lightweight: diff-driven candidates + simple keyword rules + light validation
+Key update:
+- Split the risky "mobilityFallsRisk" concept into:
+  1) mobilityRisk: locomotionRiskLevel ↔ mobilityRiskBand (ordinal)
+  2) fallsHighFlag: falls-high (boolean flag)
+
+Why:
+- avoids mixing an alert flag with an ordinal risk level (more coherent to reviewers)
 """
 
 from __future__ import annotations
@@ -104,18 +104,25 @@ CONCEPTS = [
         "parent_hint": "$.riskAssessment",
     },
     {
-        "concept": "pressureUlcerRisk",
+        "concept": "pressureUlcerRiskScore",
         "canonicalPath": "$.riskAssessment.pressureUlcerRiskScore",
-        "keywords": {"pressure", "ulcer", "risk", "score", "band"},
+        "keywords": {"pressure", "ulcer", "risk", "score"},
         "parent_hint": "$.riskAssessment",
     },
     {
-        "concept": "mobilityFallsRisk",
-        "canonicalPath": "$.riskAssessment.mobilityFallsRisk",
-        "keywords": {"mobility", "locomotion", "falls", "risk", "band", "level", "high"},
+        "concept": "mobilityRisk",
+        "canonicalPath": "$.riskAssessment.mobilityRisk",
+        "keywords": {"mobility", "locomotion", "risk", "band", "level"},
+        "parent_hint": "$.riskAssessment",
+    },
+    {
+        "concept": "fallsHighFlag",
+        "canonicalPath": "$.riskAssessment.fallsHigh",
+        "keywords": {"falls", "high"},
         "parent_hint": "$.riskAssessment",
     },
 ]
+
 
 
 def _canonicalize_candidate_path(path: str) -> str:
@@ -132,19 +139,26 @@ def _canonicalize_candidate_path(path: str) -> str:
 
 
 def _score_path_for_concept(path: str, concept: Dict[str, Any]) -> int:
-    # keyword overlap on the LEAF is the core signal
+    # Core idea: consider leaf + immediate parent leaf tokens
     leaf_tokens = _tokenize(_path_leaf(path))
-    overlap = len(leaf_tokens & concept["keywords"])
+    parent_leaf_tokens = _tokenize(_path_leaf(_path_parent(path)))  # e.g., pressure_ulcer_risk
 
-    # IMPORTANT FIX:
-    # parent boost only helps if we already have at least 1 keyword match
-    if overlap > 0 and _path_parent(path) == concept["parent_hint"]:
+    tokens = leaf_tokens | parent_leaf_tokens
+    overlap = len(tokens & concept["keywords"])
+
+    # parent boost only if overlap already exists
+    if overlap > 0 and _path_parent(path).startswith(concept["parent_hint"]):
         overlap += 2
 
     return overlap
 
 
+
 def _best_concept(path: str, threshold: int = 2) -> str | None:
+    # ✅ Hard rule: do NOT let falls-high drift into mobilityRisk etc.
+    if _path_leaf(path) == "falls-high":
+        return "fallsHighFlag"
+
     best_name, best_score = None, 0
     for c in CONCEPTS:
         s = _score_path_for_concept(path, c)
@@ -185,12 +199,16 @@ def _pick_value(doc: Dict[str, Any], paths: List[str]) -> Any:
 def _valid_for_concept(concept: str, old_val: Any, new_val: Any) -> bool:
     ok = {
         "careReviewHistory": {("array", "object"), ("array", "array"), ("object", "object"), ("object", "array")},
+
         "fallsRisk": {("string", "band"), ("band", "string"), ("string", "string"), ("band", "band")},
-        "pressureUlcerRisk": {("number", "number"), ("number", "object"), ("object", "number"), ("object", "object")},
-        "mobilityFallsRisk": {
-            ("string", "band"), ("band", "string"), ("string", "string"), ("band", "band"),
-            ("string", "bool"), ("band", "bool"), ("bool", "string"), ("bool", "band"), ("bool", "bool")
-        },
+
+        "pressureUlcerRiskScore": {("number", "number"), ("number", "object"), ("object", "number"), ("object", "object")},
+
+        # ✅ mobilityRisk is ordinal: string ↔ band (NOT bool)
+        "mobilityRisk": {("string", "band"), ("band", "string"), ("string", "string"), ("band", "band")},
+
+        # ✅ fallsHighFlag is boolean (allow bool ↔ bool; also bool vs missing-ish representations)
+        "fallsHighFlag": {("bool", "bool"), ("bool", "string"), ("string", "bool")},
     }
     return (_value_kind(old_val), _value_kind(new_val)) in ok.get(concept, set())
 
@@ -226,18 +244,20 @@ def build_mapping_table(old_doc: Dict[str, Any],
         ):
             continue
 
-        # type check
+        # type check (when both sides exist)
         old_val = _pick_value(old_doc, paths)
         new_val = _pick_value(new_doc, paths)
         if old_val is not None and new_val is not None:
             if not _valid_for_concept(concept, old_val, new_val):
                 continue
 
-        # avoid over-mapping
-        if concept != "careReviewHistory" and len(paths) < 2:
+        # avoid over-mapping:
+        # - keep requirement of >=2 for most concepts
+        # - but allow fallsHighFlag to be single-path (it is a standalone flag)
+        if concept not in {"careReviewHistory", "fallsHighFlag"} and len(paths) < 2:
             continue
 
-        # -------- FIXED review handling --------
+        # review handling (force correct pair if present)
         if concept == "careReviewHistory":
             paths = []
 
@@ -254,7 +274,6 @@ def build_mapping_table(old_doc: Dict[str, Any],
 
             if len(paths) < 1:
                 continue
-        # --------------------------------------
 
         table.append({
             "concept": concept,
@@ -264,7 +283,6 @@ def build_mapping_table(old_doc: Dict[str, Any],
         })
 
     return table
-
 
 
 def merge_tables(tables: List[List[Dict[str, Any]]]) -> List[Dict[str, Any]]:

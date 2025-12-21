@@ -3,10 +3,17 @@
   "changes": [
     {
       "type": "semantic_change",
-      "concept": "mobilityFallsRisk",
-      "path": "$.riskAssessment.mobilityFallsRisk",
+      "concept": "fallsHighFlag",
+      "path": "$.riskAssessment.fallsHigh",
+      "old": null,
+      "new": true
+    },
+    {
+      "type": "semantic_change",
+      "concept": "mobilityRisk",
+      "path": "$.riskAssessment.mobilityRisk",
       "old": "low",
-      "new": "high"
+      "new": "medium"
     }
   ]
 }

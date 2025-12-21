@@ -18,7 +18,6 @@
     }
   ],
   "riskAssessment": {
-    "pressureUlcerRiskScore": 0.4,
     "fallsRisk": "medium"
   },
   "vitalSignsPlan": {
